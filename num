@@ -1,0 +1,72 @@
+import java.util.*;
+
+class Imaginary{
+	private int rp;
+	private int ip;
+
+	public Imaginary(){
+		this.rp=0;
+		this.ip=0;
+	}
+	public Imaginary(int r, int i){
+		this.rp=r;
+		this.ip=i;
+	}
+
+	public Imaginary add(Imaginary a){
+		Imaginary c = new Imaginary();
+		c.rp=this.rp+a.rp;
+		c.ip=this.ip+a.ip;
+		return c;
+	}
+
+	public Imaginary sub(Imaginary a){
+		Imaginary c = new Imaginary();
+		c.rp = this.rp - a.rp;
+		c.ip = this.ip - a.ip;
+		return c;
+    	}
+
+	public Imaginary mul(Imaginary a){
+		Imaginary c = new Imaginary();
+		c.rp = this.rp *a.rp - (this.ip * a.ip);
+		c.ip = this.rp*a.ip - this.ip *a.ip;
+		return c;
+    	}
+
+
+ 	public String toString(){
+	String s = "(";
+	s = s + this.rp;
+	s = s + "+i";
+	s = s + this.ip;
+	s = s + ")";
+	return s;
+  	}
+
+	
+}
+
+public class addImaginary{
+	public static void main(String args[]){
+	Scanner input = new Scanner(System.in);
+	System.out.printf("Enter real and imaginary parts of first num:");
+	int r = input.nextInt();
+	int i = input.nextInt();
+	Imaginary x = new Imaginary(r, i);
+	System.out.printf("Enter real and imaginary parts of second num:");
+	r = input.nextInt();
+	i = input.nextInt();
+	Imaginary y = new Imaginary(r, i);
+	Imaginary c= x.add(y);
+	System.out.print(x+"+"+y+"="+c);
+	Imaginary c2= y.sub(x);
+	System.out.print("\n"+x+"-"+y+"="+c2);
+	Imaginary c3= y.sub(x);
+	System.out.print("\n"+x+"-"+y+"="+c3);
+
+
+		
+	}
+
+}
